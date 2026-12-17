@@ -17,7 +17,7 @@ RUN apt-get update && \
 
 FROM base AS builder
 WORKDIR /app
-RUN corepack enable pnpm
+RUN npm install -g pnpm
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm ci
 COPY . .
